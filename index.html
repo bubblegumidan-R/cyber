@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER | Desk Companion</title>
+    <style>
+        /* Cyberpunk Neon Aesthetic */
+        body {
+            background-color: #050505;
+            color: #0fa; /* Neon Green */
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            border: 2px solid #0fa;
+            box-sizing: border-box;
+        }
+
+        #cyber-container {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #0fa;
+            box-shadow: 0 0 15px #0fa, inset 0 0 5px #0fa;
+            background: rgba(0, 255, 170, 0.05);
+            width: 80%;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #0fa;
+        }
+
+        #companion-text {
+            min-height: 50px;
+            font-size: 1.1rem;
+        }
+
+        /* Cursor blinking effect */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background-color: #0fa;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cyber-container">
+        <h1>[ CYBER ]</h1>
+        <div id="companion-text"></div>
+        <span class="cursor"></span>
+    </div>
+
+    <script>
+        const textElement = document.getElementById('companion-text');
+        const message = "SYSTEM ONLINE... I am CYBER. Your desk companion. Ready for input.";
+        let index = 0;
+
+        // Typewriter effect function
+        function typeWriter() {
+            if (index < message.length) {
+                textElement.innerHTML += message.charAt(index);
+                index++;
+                setTimeout(typeWriter, 80); // Speed of typing
+            }
+        }
+
+        // Start the companion once the page loads
+        window.onload = typeWriter;
+    </script>
+</body>
+</html>
